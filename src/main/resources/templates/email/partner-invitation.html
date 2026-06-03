@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Приглашение</title>
+</head>
+<body>
+<h2>Здравствуйте, <span th:text="${partnerName}">Партнёр</span>!</h2>
+
+<p>
+    Приглашаем вас принять участие в мероприятии
+    <b th:text="${eventName}">Название мероприятия</b>.
+</p>
+
+<p>
+    Дата проведения:
+    <span th:text="${eventDate}">Дата</span>
+</p>
+
+<p>
+    С уважением,<br>
+    <span th:text="${managerName}">Менеджер</span>
+</p>
+</body>
+</html>

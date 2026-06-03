@@ -1,0 +1,30 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    container_name: email-postgres
+    environment:
+      POSTGRES_DB: email_db
+      POSTGRES_USER: email_user
+      POSTGRES_PASSWORD: email_pass
+    ports:
+      - "5434:5432"
+    restart: unless-stopped
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: email-mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    restart: unless-stopped
+
+  greenmail:
+    image: greenmail/standalone:2.0.0
+    container_name: email-greenmail
+    ports:
+      - "3025:3025"   # SMTP
+      - "3143:3143"   # IMAP
+    environment:
+      - GREENMAIL_OPTS=-Dgreenmail.setup.test.all -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.users=test:password
+    restart: unless-stopped
